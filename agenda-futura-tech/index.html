@@ -1,1 +1,745 @@
-<!-- temporario -->
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="icon" href="data:," />
+    <title>Agenda — Futura Tech 2027</title>
+    <meta name="description" content="Agenda demonstrativa do Futura Tech, encontro fictício de tecnologia e inovação. Conteúdo 100% fictício, criado para fins de portfólio." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+
+      :root {
+        --bg: #0b1015;
+        --bg-soft: #0e141b;
+        --surface: #131b24;
+        --surface-2: #18222d;
+        --surface-3: #1e2a37;
+        --border: #263442;
+        --border-soft: #1d2936;
+        --text: #e9eff5;
+        --muted: #9db1c2;
+        --faint: #6e8499;
+        --accent: #2dd4bf;
+        --accent-ink: #06231f;
+        --accent-soft: rgba(45, 212, 191, 0.12);
+        --star: #fbbf24;
+        --stage-horizonte: #2dd4bf;
+        --stage-criacao: #f5a524;
+        --stage-conexao: #fb7185;
+        --stage-geral: #94a9bd;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        --header-bg: rgba(11, 16, 21, 0.88);
+        color-scheme: dark;
+      }
+      [data-theme="light"] {
+        --bg: #f2f5f7;
+        --bg-soft: #e9eef2;
+        --surface: #ffffff;
+        --surface-2: #f4f7f9;
+        --surface-3: #e8eef2;
+        --border: #cfdae3;
+        --border-soft: #dde5ec;
+        --text: #12212e;
+        --muted: #4d6375;
+        --faint: #7d93a5;
+        --accent: #0d9488;
+        --accent-ink: #ffffff;
+        --accent-soft: rgba(13, 148, 136, 0.1);
+        --star: #d97706;
+        --stage-horizonte: #0d9488;
+        --stage-criacao: #b45309;
+        --stage-conexao: #e11d48;
+        --stage-geral: #5b7185;
+        --shadow: 0 10px 26px rgba(18, 33, 46, 0.1);
+        --header-bg: rgba(242, 245, 247, 0.9);
+        color-scheme: light;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        transition: background 0.25s ease, color 0.25s ease;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Header ---------- */
+      header.site {
+        position: sticky; top: 0; z-index: 50;
+        background: var(--header-bg);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .header-in {
+        display: flex; align-items: center; gap: 14px;
+        min-height: 60px; padding-top: 8px; padding-bottom: 8px;
+      }
+      .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+      .brand-mark {
+        width: 36px; height: 36px; flex: none;
+        border-radius: 9px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        display: grid; place-items: center;
+        font-weight: 800; font-size: 15px; letter-spacing: -0.02em;
+      }
+      .brand-name { font-weight: 800; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; }
+      .brand-sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .header-spacer { flex: 1; }
+      .demo-badge {
+        display: inline-flex; align-items: center; gap: 7px;
+        font-size: 12px; font-weight: 600;
+        color: var(--star);
+        border: 1px solid currentColor;
+        border-radius: 999px; padding: 5px 12px;
+        white-space: nowrap;
+      }
+      .demo-badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--star); flex: none; }
+      .theme-btn {
+        width: 40px; height: 40px; flex: none;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        display: grid; place-items: center;
+        cursor: pointer;
+      }
+      .theme-btn:hover { border-color: var(--accent); color: var(--accent); }
+      .theme-btn svg { width: 19px; height: 19px; }
+      .icon-sun { display: none; }
+      [data-theme="light"] .icon-sun { display: block; }
+      [data-theme="light"] .icon-moon { display: none; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--bg-soft);
+        border-bottom: 1px solid var(--border-soft);
+        padding: 42px 0 36px;
+        position: relative; overflow: hidden;
+      }
+      .hero::after {
+        content: ""; position: absolute; inset: 0; pointer-events: none;
+        background-image:
+          linear-gradient(var(--border-soft) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+        background-size: 56px 56px;
+        opacity: 0.35;
+        mask-image: radial-gradient(ellipse 75% 90% at 30% 20%, #000 30%, transparent 75%);
+        -webkit-mask-image: radial-gradient(ellipse 75% 90% at 30% 20%, #000 30%, transparent 75%);
+      }
+      .hero-in { position: relative; z-index: 1; }
+      .hero-meta {
+        display: flex; flex-wrap: wrap; gap: 8px 18px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px; color: var(--accent); font-weight: 600;
+        text-transform: uppercase; letter-spacing: 0.06em;
+        margin-bottom: 14px;
+      }
+      h1 { font-size: clamp(32px, 5.4vw, 52px); line-height: 1.05; letter-spacing: -0.025em; margin: 0 0 12px; font-weight: 800; }
+      .hero p.lead { font-size: clamp(15.5px, 2.2vw, 18px); color: var(--muted); max-width: 640px; margin: 0 0 26px; }
+      .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+      .stat {
+        background: var(--surface); border: 1px solid var(--border-soft);
+        border-radius: 12px; padding: 10px 16px;
+        display: flex; align-items: baseline; gap: 8px;
+      }
+      .stat b { font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+      .stat span { font-size: 13px; color: var(--muted); }
+
+      /* ---------- Controls ---------- */
+      .controls { padding: 26px 0 6px; }
+      .day-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px; }
+      .day-tab {
+        text-align: left; cursor: pointer;
+        background: var(--surface); color: var(--text);
+        border: 1px solid var(--border); border-radius: 14px;
+        padding: 12px 16px; font-family: inherit;
+        transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+      }
+      .day-tab:hover { border-color: var(--accent); }
+      .day-tab .d-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+      .day-tab .d-date { display: block; font-size: 16.5px; font-weight: 700; margin-top: 2px; }
+      .day-tab .d-week { display: block; font-size: 12.5px; color: var(--muted); text-transform: capitalize; }
+      .day-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+      .day-tab[aria-selected="true"] .d-label, .day-tab[aria-selected="true"] .d-week { color: var(--accent-ink); opacity: 0.75; }
+
+      .filter-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      .search-box { position: relative; flex: 1 1 240px; }
+      .search-box svg { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); width: 17px; height: 17px; color: var(--faint); pointer-events: none; }
+      .search-box input {
+        width: 100%; height: 44px;
+        padding: 0 38px 0 38px;
+        border-radius: 12px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--text);
+        font: inherit; font-size: 15px;
+      }
+      .search-box input::placeholder { color: var(--faint); }
+      .search-box input:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+      .search-clear {
+        position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+        width: 32px; height: 32px; border: none; border-radius: 8px;
+        background: transparent; color: var(--muted); cursor: pointer;
+        display: none; place-items: center; font-size: 17px; line-height: 1;
+      }
+      .search-clear.show { display: grid; }
+      .format-select {
+        height: 44px; border-radius: 12px; border: 1px solid var(--border);
+        background: var(--surface); color: var(--text);
+        font: inherit; font-size: 14.5px; font-weight: 600;
+        padding: 0 12px; cursor: pointer;
+      }
+      .fav-toggle {
+        height: 44px; border-radius: 12px; cursor: pointer;
+        border: 1px solid var(--border); background: var(--surface); color: var(--text);
+        font: inherit; font-size: 14.5px; font-weight: 600;
+        padding: 0 16px; display: inline-flex; align-items: center; gap: 8px;
+      }
+      .fav-toggle svg { width: 16px; height: 16px; }
+      .fav-toggle .fav-count {
+        background: var(--surface-3); border-radius: 999px;
+        font-size: 12px; padding: 1px 8px; font-family: "IBM Plex Mono", monospace;
+      }
+      .fav-toggle[aria-pressed="true"] { background: var(--star); border-color: var(--star); color: #231a02; }
+      .fav-toggle[aria-pressed="true"] .fav-count { background: rgba(0,0,0,0.18); color: inherit; }
+
+      .stage-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+      .chip {
+        cursor: pointer; font: inherit; font-size: 13.5px; font-weight: 600;
+        border-radius: 999px; padding: 8px 15px; min-height: 38px;
+        border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+        display: inline-flex; align-items: center; gap: 8px;
+        transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+      }
+      .chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--chip-c, var(--faint)); flex: none; }
+      .chip:hover { border-color: var(--chip-c, var(--accent)); color: var(--text); }
+      .chip[aria-pressed="true"] { background: var(--surface-3); color: var(--text); border-color: var(--chip-c, var(--accent)); }
+
+      .results-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; margin: 22px 0 14px; }
+      .results-line .count { font-size: 15px; font-weight: 700; }
+      .results-line .count b { color: var(--accent); font-size: 19px; }
+      .results-line .ctx { font-size: 13.5px; color: var(--muted); }
+
+      /* ---------- Session list ---------- */
+      .session-list { display: flex; flex-direction: column; gap: 10px; padding-bottom: 8px; }
+      .card {
+        background: var(--surface); border: 1px solid var(--border-soft);
+        border-radius: 14px; overflow: hidden;
+        transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      }
+      .card:hover { border-color: var(--border); box-shadow: var(--shadow); }
+      .card-main {
+        display: flex; gap: 16px; width: 100%;
+        background: none; border: none; color: inherit; font: inherit;
+        text-align: left; cursor: pointer; padding: 16px 18px;
+        align-items: flex-start;
+      }
+      .time-col { flex: none; width: 86px; padding-top: 2px; }
+      .time-col .t-start { font-family: "IBM Plex Mono", monospace; font-size: 16px; font-weight: 600; display: block; }
+      .time-col .t-end { font-family: "IBM Plex Mono", monospace; font-size: 12.5px; color: var(--faint); display: block; margin-top: 1px; }
+      .card-body { flex: 1; min-width: 0; }
+      .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+      .badge {
+        font-size: 11px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
+        border-radius: 6px; padding: 3px 8px;
+        display: inline-flex; align-items: center; gap: 6px;
+      }
+      .badge .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+      .badge-stage { color: var(--stage-c); background: color-mix(in srgb, var(--stage-c) 13%, transparent); }
+      .badge-format { color: var(--muted); background: var(--surface-3); }
+      .badge-theme { color: var(--muted); border: 1px solid var(--border); background: transparent; text-transform: none; letter-spacing: 0; font-size: 11.5px; }
+      .card h3 { font-size: 17px; font-weight: 700; line-height: 1.3; margin: 0 0 4px; letter-spacing: -0.01em; }
+      .speaker-line { font-size: 13.5px; color: var(--muted); margin: 0; }
+      .speaker-line b { color: var(--text); font-weight: 600; }
+      .card-actions { flex: none; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+      .star-btn {
+        width: 40px; height: 40px; border-radius: 10px;
+        border: 1px solid var(--border); background: var(--surface-2);
+        color: var(--faint); cursor: pointer; display: grid; place-items: center;
+        transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      }
+      .star-btn svg { width: 18px; height: 18px; }
+      .star-btn:hover { color: var(--star); border-color: var(--star); }
+      .star-btn.active { color: var(--star); border-color: var(--star); background: color-mix(in srgb, var(--star) 12%, transparent); }
+      .star-btn.active svg { fill: currentColor; }
+      .chev { color: var(--faint); transition: transform 0.2s ease; display: grid; place-items: center; width: 40px; height: 24px; }
+      .chev svg { width: 16px; height: 16px; }
+      .card.open .chev { transform: rotate(180deg); }
+      .card-details { display: none; border-top: 1px solid var(--border-soft); padding: 16px 18px 18px 120px; background: var(--surface-2); }
+      .card.open .card-details { display: block; }
+      .card-details p.desc { margin: 0 0 14px; font-size: 14.5px; color: var(--muted); max-width: 640px; }
+      .detail-grid { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 13.5px; }
+      .detail-grid .dg b { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--faint); font-weight: 700; margin-bottom: 2px; }
+      .detail-grid .dg span { font-weight: 600; }
+
+      .card.shared { background: var(--bg-soft); border-style: dashed; }
+      .card.shared h3 { font-size: 15.5px; }
+      .card.shared .card-main { cursor: default; }
+
+      .empty {
+        display: none; text-align: center; padding: 52px 20px;
+        border: 1px dashed var(--border); border-radius: 14px; background: var(--surface);
+      }
+      .empty.show { display: block; }
+      .empty h3 { margin: 0 0 6px; font-size: 18px; }
+      .empty p { margin: 0 auto 16px; color: var(--muted); font-size: 14.5px; max-width: 420px; }
+      .empty button {
+        cursor: pointer; font: inherit; font-weight: 700; font-size: 14px;
+        background: var(--accent); color: var(--accent-ink); border: none;
+        border-radius: 10px; padding: 10px 18px; min-height: 42px;
+      }
+
+      /* ---------- Footer ---------- */
+      footer.site { margin-top: 54px; border-top: 1px solid var(--border-soft); background: var(--bg-soft); padding: 28px 0 36px; }
+      footer.site p { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
+      footer.site p b { color: var(--text); }
+      footer.site .demo-note { color: var(--star); font-weight: 600; }
+
+      @media (max-width: 720px) {
+        .brand-sub { display: none; }
+        .header-in { flex-wrap: wrap; row-gap: 8px; }
+        .demo-badge { order: 3; font-size: 11.5px; padding: 5px 11px; }
+      }
+      @media (max-width: 560px) {
+        .day-tabs { grid-template-columns: 1fr; gap: 8px; }
+        .day-tab { display: flex; align-items: baseline; gap: 10px; padding: 10px 14px; }
+        .day-tab .d-date { font-size: 15px; margin-top: 0; }
+        .card-main { gap: 12px; padding: 14px; }
+        .time-col { width: 62px; }
+        .time-col .t-start { font-size: 14px; }
+        .card-details { padding: 14px 14px 16px 88px; }
+        .card h3 { font-size: 15.5px; }
+        .format-select { flex: 1 1 auto; }
+        .fav-toggle { flex: 1 1 auto; justify-content: center; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition-duration: 0.01ms !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap header-in">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">FT</div>
+          <div>
+            <div class="brand-name">Futura Tech</div>
+            <div class="brand-sub">Encontro de Tecnologia e Inovação</div>
+          </div>
+        </div>
+        <div class="header-spacer"></div>
+        <span class="demo-badge">Site demonstrativo — conteúdo fictício</span>
+        <button class="theme-btn" id="themeBtn" type="button" aria-label="Alternar entre tema escuro e claro" title="Alternar tema">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-meta">
+          <span>17 a 19 de março de 2027</span>
+          <span>Espaço Inovação Sul</span>
+          <span>Florianópolis · SC</span>
+        </div>
+        <h1>Agenda do evento</h1>
+        <p class="lead">Três dias de palestras, painéis e workshops sobre inteligência artificial, dados, desenvolvimento, nuvem e carreira. Monte sua programação: filtre por palco, busque por tema e favorite as sessões que não quer perder.</p>
+        <div class="hero-stats">
+          <div class="stat"><b>3</b><span>dias de evento</span></div>
+          <div class="stat"><b>3</b><span>palcos simultâneos</span></div>
+          <div class="stat"><b>48</b><span>itens na programação</span></div>
+          <div class="stat"><b>16</b><span>palestrantes</span></div>
+        </div>
+      </div>
+    </section>
+
+    <main class="wrap">
+      <section class="controls" aria-label="Filtros da agenda">
+        <div class="day-tabs" role="tablist" aria-label="Dia do evento" id="dayTabs"></div>
+
+        <div class="filter-row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="searchInput" placeholder="Buscar por título, palestrante ou tema…" aria-label="Buscar sessões" autocomplete="off" />
+            <button class="search-clear" id="searchClear" type="button" aria-label="Limpar busca">×</button>
+          </div>
+          <select class="format-select" id="formatSelect" aria-label="Filtrar por formato">
+            <option value="all">Todos os formatos</option>
+            <option value="Palestra">Palestra</option>
+            <option value="Painel">Painel</option>
+            <option value="Workshop">Workshop</option>
+            <option value="Keynote">Keynote</option>
+          </select>
+          <button class="fav-toggle" id="favToggle" type="button" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z"/></svg>
+            Minha agenda
+            <span class="fav-count" id="favCount">0</span>
+          </button>
+        </div>
+
+        <div class="stage-chips" id="stageChips" role="group" aria-label="Filtrar por palco"></div>
+      </section>
+
+      <div class="results-line" aria-live="polite">
+        <span class="count" id="resultCount"></span>
+        <span class="ctx" id="resultCtx"></span>
+      </div>
+
+      <section class="session-list" id="sessionList" aria-label="Sessões do dia"></section>
+
+      <div class="empty" id="emptyState">
+        <h3>Nenhuma sessão encontrada</h3>
+        <p id="emptyText">Nada na grade combina com os filtros atuais. Tente outro termo de busca ou limpe os filtros para ver o dia inteiro.</p>
+        <button type="button" id="clearFiltersBtn">Limpar filtros</button>
+      </div>
+
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <p class="demo-note">Site demonstrativo — evento, nomes, horários e palestrantes são fictícios, criados apenas para fins de demonstração e portfólio.</p>
+        <p><b>Futura Tech — Encontro de Tecnologia e Inovação</b> · 17 a 19 de março de 2027 · Espaço Inovação Sul, Florianópolis/SC (local fictício).</p>
+        <p>Projeto de portfólio desenvolvido por Victor Hugo Ruiz Agopian — HTML, CSS e JavaScript.</p>
+      </div>
+    </footer>
+    <script>
+      "use strict";
+
+      /* ================= Dados fictícios ================= */
+      var STAGES = {
+        "horizonte": { name: "Palco 1", color: "var(--stage-horizonte)" },
+        "criacao":   { name: "Palco 2",   color: "var(--stage-criacao)" },
+        "conexao":   { name: "Palco 3",   color: "var(--stage-conexao)" },
+        "geral":     { name: "Todos os palcos", color: "var(--stage-geral)" }
+      };
+      var SLOTS = [["09:30", "10:15"], ["10:30", "11:15"], ["14:00", "14:45"], ["15:00", "15:45"]];
+
+      /* [palco, slot, formato, tema, título, palestrante, cargo, descrição] */
+      var TALKS = {
+        1: [
+          ["horizonte", 0, "Keynote", "Tema palestra", "Tema palestra", "Palestrante 1", "Cientista de dados", "Como equipes de produto estão usando IA para priorizar demandas, resumir feedbacks de usuários e testar hipóteses mais rápido — com exemplos práticos e os cuidados que ninguém pode pular."],
+          ["horizonte", 1, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 2", "Engenheiro de dados", "Um passo a passo para montar pipelines simples e confiáveis: coleta, limpeza, modelagem e visualização, sem ferramentas caras e sem overengineering."],
+          ["horizonte", 2, "Painel", "Tema palestra", "Tema palestra", "Palestrante 3", "Desenvolvedora front-end", "Voz, gestos, telas dobráveis e interfaces que se adaptam ao contexto. Três profissionais debatem para onde o front-end está caminhando e o que vale estudar agora."],
+          ["horizonte", 3, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 4", "Engenheiro de back-end", "Boas práticas para desenhar APIs que sobrevivem ao crescimento: contratos claros, versionamento sem dor de cabeça e métricas para enxergar problemas antes do usuário."],
+          ["criacao", 0, "Workshop", "Tema palestra", "Tema palestra", "Palestrante 5", "Designer de produto", "Workshop mão na massa: em 45 minutos, você transforma uma ideia em protótipo testável e aprende a conduzir um teste rápido de usabilidade com quem está ao seu lado."],
+          ["criacao", 1, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 6", "Desenvolvedor front-end", "Como manter um design system que designers e desenvolvedores realmente usam: tokens, componentes versionados e documentação que se atualiza sozinha."],
+          ["criacao", 2, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 7", "Engenheira de software", "Acessibilidade não é etapa final: é hábito. Semântica, foco, contraste e testes simples que entram no fluxo de desenvolvimento sem atrasar a entrega."],
+          ["criacao", 3, "Painel", "Tema palestra", "Tema palestra", "Palestrante 8", "Líder de produto", "Conflitos clássicos entre prazo, qualidade e escopo — e como times maduros transformam essa tensão em decisões melhores para o usuário e para o negócio."],
+          ["conexao", 0, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 9", "Engenheira de cloud", "Para quem está migrando o primeiro sistema: os serviços essenciais, os erros que mais custam caro e um desenho de arquitetura enxuto para começar certo."],
+          ["conexao", 1, "Workshop", "Tema palestra", "Tema palestra", "Palestrante 10", "Engenheiro DevOps", "Monte, ao vivo, um pipeline completo de integração e entrega contínua: testes automáticos, build, deploy e rollback em caso de problema."],
+          ["conexao", 2, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 11", "Analista de segurança", "As vulnerabilidades mais comuns em aplicações web explicadas sem juridiquês de segurança: como acontecem, como explorar (em ambiente de estudo) e como corrigir."],
+          ["conexao", 3, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 12", "Desenvolvedor mobile", "Performance, primeira impressão e atualizações frequentes: o que os apps mais bem avaliados fazem de diferente, com números de lojas reais anonimizados."]
+        ],
+        2: [
+          ["horizonte", 0, "Keynote", "Tema palestra", "Tema palestra", "Palestrante 13", "Cientista de dados", "Não é sobre ter mais dashboards: é sobre fazer perguntas melhores. Como times pequenos criam o hábito de decidir com evidências sem virar reféns dos números."],
+          ["horizonte", 1, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 14", "Engenheiro de machine learning", "O modelo funcionou no experimento. E agora? Versionamento, monitoramento de qualidade, custo de inferência e o plano B quando o modelo erra em produção."],
+          ["horizonte", 2, "Painel", "Tema palestra", "Tema palestra", "Palestrante 15", "Mentora de carreiras", "Especialista ou generalista? Gestão ou técnica? Profissionais em momentos diferentes de carreira contam as escolhas — e os tropeços — que moldaram suas trajetórias."],
+          ["horizonte", 3, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 16", "Pesquisador de tecnologia", "Quando um sistema decide sozinho, quem responde pelo erro? Um debate acessível sobre viés, transparência e os limites do que devemos automatizar."],
+          ["criacao", 0, "Workshop", "Tema palestra", "Tema palestra", "Palestrante 1", "Engenheira de software", "Escreva seus primeiros testes automatizados durante a sessão: unidade, integração e aquele teste simples que impede o bug de sexta-feira à noite."],
+          ["criacao", 1, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 2", "Desenvolvedor front-end", "Carregamento lento custa usuário e receita. Aprenda a medir, encontrar os gargalos reais e priorizar correções com o maior impacto percebido."],
+          ["criacao", 2, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 3", "Designer de UX", "Cinco pessoas, um roteiro enxuto e perguntas certas: como fazer pesquisa qualitativa útil mesmo sem verba, laboratório ou equipe dedicada."],
+          ["criacao", 3, "Painel", "Tema palestra", "Tema palestra", "Palestrante 4", "Empreendedor de tecnologia", "Comunidades, eventos e empresas nascendo longe dos polos tradicionais. O que muda quando a inovação é regional — e as oportunidades que surgem daí."],
+          ["conexao", 0, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 5", "Engenheira de plataforma", "Imagens, orquestração e serviços: o vocabulário essencial de contêineres explicado com exemplos do cotidiano de quem opera sistemas de verdade."],
+          ["conexao", 1, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 6", "Analista de segurança", "Os golpes mais comuns do momento e as defesas que funcionam de verdade: gerenciadores de senha, autenticação em dois fatores e cultura de segurança na equipe."],
+          ["conexao", 2, "Workshop", "Tema palestra", "Tema palestra", "Palestrante 7", "Desenvolvedora mobile", "Do zero à tela inicial rodando no Android e no iOS: estrutura do projeto, navegação, consumo de uma API pública e boas práticas desde o primeiro arquivo."],
+          ["conexao", 3, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 8", "Desenvolvedor e mentor", "Meetups, grupos de estudo e mentoria: como participar de comunidades acelera o aprendizado, abre portas e constrói reputação na área."]
+        ],
+        3: [
+          ["horizonte", 0, "Keynote", "Tema palestra", "Tema palestra", "Palestrante 9", "Líder de inovação", "Inovar não exige orçamento gigante: exige problema certo e protótipo rápido. Cases de soluções simples que mudaram serviços inteiros com investimento mínimo."],
+          ["horizonte", 1, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 10", "Analista de dados", "O gráfico certo muda a decisão da sala. Tipos de visualização, erros que distorcem a leitura e técnicas para apresentar dados para públicos não técnicos."],
+          ["horizonte", 2, "Painel", "Tema palestra", "Tema palestra", "Palestrante 11", "Engenheira de software", "Onde a IA generativa já ajuda de verdade — código, texto, atendimento e análise — e onde ela ainda erra feio. Um painel sem hype e sem medo."],
+          ["horizonte", 3, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 12", "Líder de engenharia", "Além da técnica: comunicação, escrita, leitura de código alheio e entendimento do negócio. O que líderes realmente observam na hora de promover alguém."],
+          ["criacao", 0, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 13", "Designer de produto", "Um toque de animação, um feedback no momento certo, uma mensagem bem escrita: como pequenos detalhes mudam a percepção de qualidade de um produto."],
+          ["criacao", 1, "Workshop", "Tema palestra", "Tema palestra", "Palestrante 14", "Engenheiro de software", "Branches, revisões de código e resolução de conflitos sem drama. Um fluxo de trabalho completo, praticado ao vivo, para colaborar em qualquer repositório."],
+          ["criacao", 2, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 15", "Arquiteta de soluções", "Funções sob demanda prometem simplicidade e custo baixo — mas têm limites. Critérios objetivos para decidir a arquitetura do seu próximo projeto."],
+          ["criacao", 3, "Painel", "Tema palestra", "Tema palestra", "Palestrante 16", "Desenvolvedor front-end", "Frameworks novos toda semana e fundamentos que não mudam. O painel separa tendência passageira de habilidade duradoura para montar seu plano de estudos."],
+          ["conexao", 0, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 1", "Engenheira de confiabilidade", "Logs, métricas e rastreamento: os três pilares para descobrir em minutos o que antes levava horas — e dormir tranquilo com o sistema em produção."],
+          ["conexao", 1, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 2", "Consultor de segurança", "Coletar menos, proteger melhor e responder rápido quando algo vaza. Princípios práticos de privacidade aplicados ao código e ao banco de dados."],
+          ["conexao", 2, "Workshop", "Tema palestra", "Tema palestra", "Palestrante 3", "Desenvolvedora mobile", "Checklist completo de publicação: conta de desenvolvedor, ficha do app, capturas de tela, revisão das lojas e os motivos de rejeição mais comuns."],
+          ["conexao", 3, "Palestra", "Tema palestra", "Tema palestra", "Palestrante 4", "Recrutador técnico", "Quem contrata conta o que realmente olha em um portfólio: projetos demonstráveis, código legível e a história por trás de cada escolha técnica."]
+        ]
+      };
+
+      var CLOSING = {
+        1: ["Tema palestra", "Palestrante 8", "Líder de produto", "Os destaques do dia reunidos em um painel de conversa aberta: o que as sessões de abertura revelam sobre para onde a tecnologia está indo — e o que vale acompanhar nos próximos dias."],
+        2: ["Tema palestra", "Palestrante 13", "Cientista de dados", "Um painel para organizar o futuro próximo: quais tendências mostradas no evento merecem atenção, quais ainda são promessa e como se preparar sem correr atrás de tudo."],
+        3: ["Tema palestra", "Palestrante 15", "Mentora de carreiras", "O painel final do evento: aprendizados dos três dias, agradecimentos à comunidade e um convite para continuar a conversa nos grupos e encontros ao longo do ano."]
+      };
+
+      var SHARED = [
+        { start: "08:30", end: "09:00", title: "Credenciamento e café de boas-vindas", format: "Recepção", desc: "Retire seu crachá, pegue um café e conheça os espaços do evento. A equipe de recepção ajuda com qualquer dúvida sobre a programação." },
+        { start: "12:00", end: "13:30", title: "Almoço e networking", format: "Pausa", desc: "Pausa para almoço nos restaurantes do entorno e mesas de conversa temáticas no saguão principal, para trocar contatos com outros participantes." },
+        { start: "17:00", end: "18:00", title: "Happy hour e networking", format: "Networking", desc: "Encerramento informal do dia no terraço do Espaço Inovação Sul: música ambiente, bebidas e espaço livre para continuar as conversas das sessões." }
+      ];
+
+      var DAYS = [
+        { n: 1, label: "Dia 1", date: "17 de março", week: "terça-feira", full: "Terça-feira, 17 de março de 2027" },
+        { n: 2, label: "Dia 2", date: "18 de março", week: "quarta-feira", full: "Quarta-feira, 18 de março de 2027" },
+        { n: 3, label: "Dia 3", date: "19 de março", week: "quinta-feira", full: "Quinta-feira, 19 de março de 2027" }
+      ];
+
+      function buildSessions(day) {
+        var list = [];
+        TALKS[day].forEach(function (t, i) {
+          list.push({
+            id: "d" + day + "-t" + i, kind: "talk",
+            stage: t[0], start: SLOTS[t[1]][0], end: SLOTS[t[1]][1],
+            format: t[2], theme: t[3], title: t[4], speaker: t[5], role: t[6], desc: t[7]
+          });
+        });
+        var c = CLOSING[day];
+        list.push({
+          id: "d" + day + "-close", kind: "talk",
+          stage: "horizonte", start: "16:00", end: "16:45",
+          format: "Painel", theme: "Tema palestra", title: c[0], speaker: c[1], role: c[2], desc: c[3]
+        });
+        SHARED.forEach(function (s, i) {
+          list.push({
+            id: "d" + day + "-s" + i, kind: "shared",
+            stage: "geral", start: s.start, end: s.end,
+            format: s.format, theme: "", title: s.title, speaker: "", role: "", desc: s.desc
+          });
+        });
+        list.sort(function (a, b) { return a.start < b.start ? -1 : a.start > b.start ? 1 : 0; });
+        return list;
+      }
+
+      /* ================= Estado ================= */
+      var state = { day: 1, stage: "all", format: "all", query: "", favOnly: false };
+      var expanded = {};
+      var favorites = {};
+      try {
+        var saved = JSON.parse(localStorage.getItem("ft-favorites") || "[]");
+        saved.forEach(function (id) { favorites[id] = true; });
+      } catch (e) { favorites = {}; }
+
+      function saveFavorites() {
+        try { localStorage.setItem("ft-favorites", JSON.stringify(Object.keys(favorites))); } catch (e) {}
+        updateFavCount();
+      }
+      function favTotal() { return Object.keys(favorites).length; }
+
+      /* ================= Elementos ================= */
+      var dayTabsEl = document.getElementById("dayTabs");
+      var stageChipsEl = document.getElementById("stageChips");
+      var listEl = document.getElementById("sessionList");
+      var countEl = document.getElementById("resultCount");
+      var ctxEl = document.getElementById("resultCtx");
+      var emptyEl = document.getElementById("emptyState");
+      var emptyTextEl = document.getElementById("emptyText");
+      var searchInput = document.getElementById("searchInput");
+      var searchClear = document.getElementById("searchClear");
+      var formatSelect = document.getElementById("formatSelect");
+      var favToggle = document.getElementById("favToggle");
+      var favCountEl = document.getElementById("favCount");
+
+      /* ---------- Abas de dia ---------- */
+      DAYS.forEach(function (d) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "day-tab";
+        b.setAttribute("role", "tab");
+        b.dataset.day = d.n;
+        b.innerHTML = '<span class="d-label">' + d.label + '</span>' +
+          '<span class="d-date">' + d.date + '</span>' +
+          '<span class="d-week">' + d.week + '</span>';
+        b.addEventListener("click", function () {
+          state.day = d.n;
+          render();
+        });
+        dayTabsEl.appendChild(b);
+      });
+
+      /* ---------- Chips de palco ---------- */
+      var chipDefs = [{ key: "all", name: "Todos os palcos", color: "var(--accent)" }]
+        .concat(Object.keys(STAGES).filter(function (k) { return k !== "geral"; })
+          .map(function (k) { return { key: k, name: STAGES[k].name, color: STAGES[k].color }; }));
+      chipDefs.forEach(function (def) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "chip";
+        b.dataset.stage = def.key;
+        b.style.setProperty("--chip-c", def.color);
+        b.innerHTML = '<span class="dot"></span>' + def.name;
+        b.addEventListener("click", function () {
+          state.stage = def.key;
+          render();
+        });
+        stageChipsEl.appendChild(b);
+      });
+
+      /* ---------- Busca / formato / favoritos ---------- */
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value.trim().toLowerCase();
+        searchClear.classList.toggle("show", searchInput.value.length > 0);
+        render();
+      });
+      searchClear.addEventListener("click", function () {
+        searchInput.value = "";
+        state.query = "";
+        searchClear.classList.remove("show");
+        searchInput.focus();
+        render();
+      });
+      formatSelect.addEventListener("change", function () {
+        state.format = formatSelect.value;
+        render();
+      });
+      favToggle.addEventListener("click", function () {
+        state.favOnly = !state.favOnly;
+        favToggle.setAttribute("aria-pressed", state.favOnly ? "true" : "false");
+        render();
+      });
+      document.getElementById("clearFiltersBtn").addEventListener("click", function () {
+        state.stage = "all"; state.format = "all"; state.query = ""; state.favOnly = false;
+        searchInput.value = ""; searchClear.classList.remove("show");
+        formatSelect.value = "all";
+        favToggle.setAttribute("aria-pressed", "false");
+        render();
+      });
+      function updateFavCount() { favCountEl.textContent = favTotal(); }
+
+      /* ================= Render ================= */
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function durationLabel(start, end) {
+        var a = start.split(":"), b = end.split(":");
+        var mins = (parseInt(b[0], 10) * 60 + parseInt(b[1], 10)) - (parseInt(a[0], 10) * 60 + parseInt(a[1], 10));
+        if (mins >= 60) {
+          var h = Math.floor(mins / 60), m = mins % 60;
+          return h + "h" + (m ? " " + m + "min" : "");
+        }
+        return mins + " min";
+      }
+      function matches(s) {
+        if (s.kind !== "shared" && state.stage !== "all" && s.stage !== state.stage) return false;
+        if (state.format !== "all" && s.format !== state.format) return false;
+        if (state.favOnly && !favorites[s.id]) return false;
+        if (state.query) {
+          var hay = (s.title + " " + s.speaker + " " + s.theme + " " + s.format + " " + STAGES[s.stage].name).toLowerCase();
+          if (hay.indexOf(state.query) === -1) return false;
+        }
+        return true;
+      }
+
+      function cardHTML(s) {
+        var st = STAGES[s.stage];
+        var isFav = !!favorites[s.id];
+        var isOpen = !!expanded[s.id];
+        var badges = '<span class="badge badge-stage" style="--stage-c:' + st.color + '"><span class="dot"></span>' + esc(st.name) + '</span>' +
+          '<span class="badge badge-format">' + esc(s.format) + '</span>' +
+          (s.theme ? '<span class="badge badge-theme">' + esc(s.theme) + '</span>' : '');
+        var speaker = s.speaker ? '<p class="speaker-line"><b>' + esc(s.speaker) + '</b> · ' + esc(s.role) + '</p>' : '';
+        var star = s.kind === "talk"
+          ? '<button class="star-btn' + (isFav ? " active" : "") + '" type="button" data-fav="' + s.id + '" aria-pressed="' + (isFav ? "true" : "false") + '" aria-label="' + (isFav ? "Remover de" : "Adicionar a") + ' minha agenda: ' + esc(s.title) + '" title="Minha agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l2.95 5.98 6.6.96-4.78 4.66 1.13 6.58L12 17.57l-5.9 3.1 1.13-6.57L2.45 9.44l6.6-.96L12 2.5z"/></svg></button>'
+          : '';
+        var chev = s.kind === "talk"
+          ? '<span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>'
+          : '';
+        var details = s.kind === "talk"
+          ? '<div class="card-details"><p class="desc">' + esc(s.desc) + '</p>' +
+            '<div class="detail-grid">' +
+            '<div class="dg"><b>Palestrante</b><span>' + esc(s.speaker) + '</span></div>' +
+            '<div class="dg"><b>Cargo</b><span>' + esc(s.role) + '</span></div>' +
+            '<div class="dg"><b>Horário</b><span>' + s.start + ' – ' + s.end + '</span></div>' +
+            '<div class="dg"><b>Duração</b><span>' + durationLabel(s.start, s.end) + '</span></div>' +
+            '<div class="dg"><b>Local</b><span>' + esc(st.name) + '</span></div>' +
+            '</div></div>'
+          : '<div class="card-details"><p class="desc">' + esc(s.desc) + '</p></div>';
+        return '<article class="card' + (s.kind === "shared" ? " shared" : "") + (isOpen ? " open" : "") + '" data-id="' + s.id + '">' +
+          '<div class="card-main" ' + (s.kind === "talk" ? 'role="button" tabindex="0" aria-expanded="' + (isOpen ? "true" : "false") + '"' : '') + '>' +
+          '<div class="time-col"><span class="t-start">' + s.start + '</span><span class="t-end">até ' + s.end + '</span></div>' +
+          '<div class="card-body"><div class="badges">' + badges + '</div><h3>' + esc(s.title) + '</h3>' + speaker + '</div>' +
+          '<div class="card-actions">' + star + chev + '</div>' +
+          '</div>' + details + '</article>';
+      }
+
+      function render() {
+        Array.prototype.forEach.call(dayTabsEl.children, function (b) {
+          b.setAttribute("aria-selected", parseInt(b.dataset.day, 10) === state.day ? "true" : "false");
+        });
+        Array.prototype.forEach.call(stageChipsEl.children, function (b) {
+          b.setAttribute("aria-pressed", b.dataset.stage === state.stage ? "true" : "false");
+        });
+
+        var sessions = buildSessions(state.day).filter(matches);
+        listEl.innerHTML = sessions.map(cardHTML).join("");
+
+        var day = DAYS[state.day - 1];
+        countEl.innerHTML = "<b>" + sessions.length + "</b> " + (sessions.length === 1 ? "sessão" : "sessões");
+        var ctx = day.full;
+        if (state.favOnly) ctx += " · Minha agenda";
+        if (state.stage !== "all") ctx += " · " + STAGES[state.stage].name;
+        if (state.format !== "all") ctx += " · " + state.format;
+        if (state.query) ctx += ' · busca por "' + state.query + '"';
+        ctxEl.textContent = ctx;
+
+        var empty = sessions.length === 0;
+        emptyEl.classList.toggle("show", empty);
+        if (empty && state.favOnly) {
+          emptyTextEl.textContent = "Você ainda não favoritou nenhuma sessão neste dia. Toque na estrela de um card para montar sua agenda — as favoritas ficam salvas neste navegador e podem ser conferidas em cada dia.";
+        } else if (empty) {
+          emptyTextEl.textContent = "Nada na grade combina com os filtros atuais. Tente outro termo de busca ou limpe os filtros para ver o dia inteiro.";
+        }
+        bindCards();
+      }
+
+      function bindCards() {
+        Array.prototype.forEach.call(listEl.querySelectorAll("[data-fav]"), function (btn) {
+          btn.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            var id = btn.dataset.fav;
+            if (favorites[id]) { delete favorites[id]; } else { favorites[id] = true; }
+            saveFavorites();
+            render();
+          });
+        });
+        Array.prototype.forEach.call(listEl.querySelectorAll(".card .card-main[role='button']"), function (main) {
+          function toggle() {
+            var card = main.closest(".card");
+            var id = card.dataset.id;
+            expanded[id] = !expanded[id];
+            card.classList.toggle("open", !!expanded[id]);
+            main.setAttribute("aria-expanded", expanded[id] ? "true" : "false");
+          }
+          main.addEventListener("click", toggle);
+          main.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); toggle(); }
+          });
+        });
+      }
+
+      /* ================= Tema ================= */
+      var themeBtn = document.getElementById("themeBtn");
+      function applyTheme(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        try { localStorage.setItem("ft-theme", t); } catch (e) {}
+      }
+      var initialTheme = "dark";
+      try { initialTheme = localStorage.getItem("ft-theme") || "dark"; } catch (e) {}
+      if (initialTheme !== "dark" && initialTheme !== "light") initialTheme = "dark";
+      document.documentElement.setAttribute("data-theme", initialTheme);
+      themeBtn.addEventListener("click", function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        applyTheme(cur === "dark" ? "light" : "dark");
+      });
+
+      updateFavCount();
+      render();
+    </script>
+  </body>
+</html>
