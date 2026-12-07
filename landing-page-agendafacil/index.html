@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <script>
+      /* Tema: escuro por padrão; a escolha salva do visitante continua valendo. */
+      try {
+        var _t = localStorage.getItem("agendafacil-theme");
+        if (_t !== "light" && _t !== "dark") _t = "dark";
+        document.documentElement.setAttribute("data-theme", _t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    </script>
+    <meta name="description" content="AgendaFácil — agendamento online para salões de beleza e barbearias. Agenda cheia, menos faltas e clientes confirmando pelo celular." />
+    <link rel="icon" href="data:," />
+    <title>AgendaFácil — Agendamento online para salões e barbearias</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4f7f5;
+        --bg-soft: #eaf1ec;
+        --surface: #ffffff;
+        --surface-2: #eef4f0;
+        --ink: #12211c;
+        --ink-2: #44554e;
+        --ink-3: #6d7f77;
+        --line: #d9e4dd;
+        --brand: #0b6e5d;
+        --brand-strong: #085446;
+        --brand-soft: #dff0e9;
+        --btn-on-brand: #ffffff;
+        --accent: #ff6a3d;
+        --accent-soft: #ffe7dd;
+        --gold: #f2b234;
+        --phone-bg: #ffffff;
+        --shadow: 0 24px 60px -24px rgba(11, 84, 70, .28);
+        --radius: 20px;
+      }
+      /* Tema escuro: aplicado quando o visitante escolhe escuro ou por padrão. */
+      :root[data-theme="dark"] {
+        --bg: #0b120f;
+        --bg-soft: #0e1713;
+        --surface: #121c17;
+        --surface-2: #16221c;
+        --ink: #eef5f1;
+        --ink-2: #b3c4bb;
+        --ink-3: #84978d;
+        --line: #24352c;
+        --brand: #2fbf9f;
+        --brand-strong: #5fd6ba;
+        --brand-soft: #173a30;
+        --btn-on-brand: #06231c;
+        --accent: #ff8a5f;
+        --accent-soft: #3d241a;
+        --gold: #f2b234;
+        --phone-bg: #101915;
+        --shadow: 0 24px 60px -24px rgba(0, 0, 0, .6);
+      }
+      /* Sem JavaScript: respeita a preferência do sistema. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) {
+          --bg: #0b120f;
+          --bg-soft: #0e1713;
+          --surface: #121c17;
+          --surface-2: #16221c;
+          --ink: #eef5f1;
+          --ink-2: #b3c4bb;
+          --ink-3: #84978d;
+          --line: #24352c;
+          --brand: #2fbf9f;
+          --brand-strong: #5fd6ba;
+          --brand-soft: #173a30;
+          --btn-on-brand: #06231c;
+          --accent: #ff8a5f;
+          --accent-soft: #3d241a;
+          --gold: #f2b234;
+          --phone-bg: #101915;
+          --shadow: 0 24px 60px -24px rgba(0, 0, 0, .6);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        *, *::before, *::after { animation: none !important; transition: none !important; }
+      }
+      body {
+        margin: 0;
+        font-family: "Manrope", system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3, .display { font-family: "Bricolage Grotesque", "Manrope", sans-serif; line-height: 1.12; margin: 0; letter-spacing: -.01em; }
+      p { margin: 0; }
+      a { color: inherit; }
+      button { font-family: inherit; cursor: pointer; min-height: 2.75rem; }
+      .wrap { max-width: 1160px; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* ---------- Nav ---------- */
+      .nav {
+        position: sticky; top: 0; z-index: 50;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-in { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.25rem; }
+      .brand { display: flex; align-items: center; gap: .55rem; font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 1.3rem; text-decoration: none; }
+      .brand-mark {
+        width: 2.1rem; height: 2.1rem; border-radius: .6rem; flex: none;
+        background: var(--brand); color: #fff; display: grid; place-items: center;
+      }
+      .brand em { font-style: normal; color: var(--brand); }
+      .nav-links { display: none; gap: 1.75rem; font-weight: 600; font-size: .95rem; }
+      .nav-links a { text-decoration: none; color: var(--ink-2); padding: .5rem 0; }
+      .nav-links a:hover { color: var(--brand); }
+      @media (min-width: 820px) { .nav-links { display: flex; } }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+        border-radius: 999px; border: 1px solid transparent;
+        font-weight: 700; font-size: 1rem; text-decoration: none;
+        padding: .8rem 1.6rem; min-height: 3rem;
+        transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-primary { background: var(--brand); color: var(--btn-on-brand); }
+      .btn-primary:hover { background: var(--brand-strong); }
+      .btn-ghost { background: transparent; border-color: var(--line); color: var(--ink); }
+      .btn-ghost:hover { border-color: var(--brand); color: var(--brand); }
+      .btn-sm { padding: .55rem 1.15rem; min-height: 2.75rem; font-size: .92rem; }
+      .btn-accent { background: var(--accent); color: #fff; }
+      .btn-accent:hover { filter: brightness(1.06); }
+
+      /* ---------- Selo de demonstração ---------- */
+      .demo-badge {
+        display: inline-flex; align-items: center; gap: .4rem;
+        font-size: .72rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase;
+        background: var(--accent-soft); color: var(--accent);
+        border: 1px solid var(--accent); border-radius: 999px;
+        padding: .32rem .75rem; white-space: nowrap;
+      }
+      .demo-badge .dot { width: .45rem; height: .45rem; border-radius: 50%; background: var(--accent); flex: none; }
+      @media (max-width: 420px) { .demo-badge { padding: .28rem .55rem; font-size: .66rem; } }
+      @media (max-width: 560px) { .nav-actions .btn { display: none; } }
+
+      /* ---------- Alternador de tema ---------- */
+      .nav-actions { display: flex; align-items: center; gap: .6rem; }
+      .theme-toggle {
+        width: 2.75rem; height: 2.75rem; border-radius: 50%; flex: none;
+        border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+        display: grid; place-items: center; padding: 0; min-height: 2.75rem;
+        transition: border-color .15s ease, color .15s ease, background .15s ease;
+      }
+      .theme-toggle:hover { border-color: var(--brand); color: var(--brand); }
+      .theme-toggle .icon-sun { display: none; }
+      .theme-toggle .icon-moon { display: block; }
+      :root[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+      :root[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+      /* ---------- Hero ---------- */
+      .hero { position: relative; overflow: hidden; padding: 3.5rem 0 4.5rem; background: var(--bg-soft); }
+      .hero::before {
+        content: ""; position: absolute; inset: 0;
+        background-image: radial-gradient(color-mix(in srgb, var(--brand) 16%, transparent) 1.5px, transparent 1.5px);
+        background-size: 26px 26px;
+        mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+        -webkit-mask-image: linear-gradient(to bottom, black 55%, transparent 98%);
+      }
+      .hero-grid { position: relative; display: grid; gap: 3rem; align-items: center; }
+      @media (min-width: 960px) { .hero-grid { grid-template-columns: 1.05fr .95fr; } }
+      .pill {
+        display: inline-flex; align-items: center; gap: .5rem;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: .4rem .9rem;
+        font-size: .85rem; font-weight: 700; color: var(--brand);
+      }
+      .pill .dot { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); }
+      .hero h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); font-weight: 800; margin: 1.1rem 0 1.1rem; }
+      .hero h1 .hl { color: var(--brand); position: relative; }
+      .hero h1 .hl svg { position: absolute; left: 0; right: 0; bottom: -.18em; width: 100%; height: .28em; color: var(--gold); }
+      .hero .lead { font-size: 1.15rem; color: var(--ink-2); max-width: 34rem; }
+      .hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
+      .hero-note { margin-top: 1rem; font-size: .9rem; color: var(--ink-3); font-weight: 600; }
+      .hero-stats { display: flex; flex-wrap: wrap; gap: 2rem; margin-top: 2.4rem; }
+      .stat b { display: block; font-family: "Bricolage Grotesque", sans-serif; font-size: 1.7rem; font-weight: 800; color: var(--ink); }
+      .stat span { font-size: .88rem; color: var(--ink-3); font-weight: 600; }
+
+      /* Phone mockup */
+      .hero-visual { position: relative; display: flex; justify-content: center; padding: 2.4rem .5rem; }
+      .phone {
+        width: min(320px, 84vw); border-radius: 2.4rem; padding: .7rem;
+        background: var(--ink); box-shadow: var(--shadow); position: relative; z-index: 2;
+      }
+      .phone-screen { background: var(--phone-bg); border-radius: 1.8rem; overflow: hidden; }
+      .phone-notch { width: 6.5rem; height: 1.3rem; background: var(--ink); border-radius: 0 0 .9rem .9rem; margin: 0 auto; }
+      .app-head { padding: 1rem 1.1rem .6rem; }
+      .app-head .ola { font-size: .78rem; color: var(--ink-3); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+      .app-head .salao { font-family: "Bricolage Grotesque", sans-serif; font-weight: 700; font-size: 1.1rem; }
+      .app-day { display: flex; gap: .45rem; padding: .5rem 1.1rem .8rem; }
+      .app-day span { flex: 1; text-align: center; font-size: .72rem; font-weight: 700; color: var(--ink-3); padding: .45rem 0; border-radius: .7rem; background: var(--surface-2); }
+      .app-day span.on { background: var(--brand); color: #fff; }
+      .appt { display: flex; gap: .7rem; margin: 0 1.1rem .6rem; padding: .7rem .8rem; border: 1px solid var(--line); border-radius: 1rem; align-items: center; }
+      .appt .avatar { width: 2.3rem; height: 2.3rem; border-radius: .8rem; flex: none; display: grid; place-items: center; font-weight: 800; font-size: .8rem; color: #fff; }
+      .appt .info { flex: 1; min-width: 0; }
+      .appt .info b { display: block; font-size: .86rem; }
+      .appt .info small { color: var(--ink-3); font-weight: 600; font-size: .74rem; }
+      .appt .hora { font-weight: 800; font-size: .85rem; color: var(--brand); }
+      .appt .tag { font-size: .62rem; font-weight: 800; padding: .15rem .5rem; border-radius: 999px; background: var(--brand-soft); color: var(--brand); }
+      .app-cta { margin: .4rem 1.1rem 1.2rem; background: var(--brand); color: var(--btn-on-brand); text-align: center; font-weight: 800; font-size: .9rem; padding: .75rem; border-radius: .95rem; }
+      .float-card {
+        position: absolute; z-index: 3; background: var(--surface); border: 1px solid var(--line);
+        border-radius: 1rem; box-shadow: var(--shadow); padding: .7rem .9rem;
+        display: flex; align-items: center; gap: .6rem; font-size: .82rem; font-weight: 700;
+        animation: floaty 5s ease-in-out infinite;
+      }
+      .float-card small { display: block; color: var(--ink-3); font-weight: 600; font-size: .72rem; }
+      .float-card .ic { width: 2rem; height: 2rem; border-radius: .6rem; display: grid; place-items: center; flex: none; }
+      .fc-1 { top: 0; left: 0; }
+      .fc-2 { bottom: 0; right: 0; animation-delay: 1.6s; }
+      @media (max-width: 520px) {
+        .float-card { font-size: .74rem; padding: .55rem .7rem; max-width: 10.2rem; }
+        .float-card small { font-size: .66rem; }
+        .float-card .ic { width: 1.7rem; height: 1.7rem; }
+        .fc-1 { left: 0; }
+        .fc-2 { right: 0; }
+      }
+      @keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+      /* Segments strip */
+      .segments { padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+      .segments .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; justify-content: center; }
+      .segments p { font-weight: 700; color: var(--ink-3); font-size: .92rem; margin-right: .4rem; }
+      .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: .45rem 1rem; font-weight: 700; font-size: .9rem; }
+
+      /* ---------- Sections ---------- */
+      section { padding: 4.5rem 0; }
+      .kicker { font-size: .82rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+      .sec-head { max-width: 40rem; margin-bottom: 2.6rem; }
+      .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+      .sec-head h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); font-weight: 800; margin: .6rem 0 .7rem; }
+      .sec-head p { color: var(--ink-2); font-size: 1.05rem; }
+
+      .benefits { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+      @media (min-width: 640px) { .benefits { grid-template-columns: repeat(2, 1fr); } }
+      @media (min-width: 980px) { .benefits { grid-template-columns: repeat(3, 1fr); } }
+      .bcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; }
+      .bcard .ic { width: 3rem; height: 3rem; border-radius: .9rem; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; margin-bottom: 1rem; }
+      .bcard:nth-child(2n) .ic { background: var(--accent-soft); color: var(--accent); }
+      .bcard h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: .45rem; }
+      .bcard p { color: var(--ink-2); font-size: .96rem; }
+
+      /* Como funciona */
+      .how { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .steps { display: grid; gap: 1.1rem; grid-template-columns: 1fr; counter-reset: step; }
+      @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+      .step { position: relative; background: var(--bg-soft); border-radius: var(--radius); padding: 1.8rem 1.6rem; }
+      .step .num {
+        font-family: "Bricolage Grotesque", sans-serif; font-size: 3.2rem; font-weight: 800;
+        color: transparent; -webkit-text-stroke: 2px var(--brand); line-height: 1; display: block; margin-bottom: 1rem;
+      }
+      .step h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: .5rem; }
+      .step p { color: var(--ink-2); font-size: .97rem; }
+
+      /* ---------- Demo ---------- */
+      .demo-grid { display: grid; gap: 2rem; }
+      @media (min-width: 980px) { .demo-grid { grid-template-columns: 1.15fr .85fr; align-items: start; } }
+      .demo-box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.6rem; }
+      .demo-box h3 { font-size: 1.05rem; font-weight: 800; margin: 1.3rem 0 .7rem; display: flex; align-items: center; gap: .55rem; }
+      .demo-box h3:first-child { margin-top: 0; }
+      .demo-box h3 .n { width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--brand); color: var(--btn-on-brand); font-size: .8rem; display: grid; place-items: center; flex: none; }
+      .opt-row { display: flex; flex-wrap: wrap; gap: .55rem; }
+      .opt {
+        border: 1.5px solid var(--line); background: var(--surface); color: var(--ink);
+        border-radius: .9rem; padding: .6rem 1rem; font-weight: 700; font-size: .93rem; min-height: 2.75rem;
+      }
+      .opt small { display: block; font-weight: 600; color: var(--ink-3); font-size: .76rem; }
+      .opt:hover { border-color: var(--brand); }
+      .opt.sel { border-color: var(--brand); background: var(--brand-soft); color: var(--brand-strong); }
+      .opt:disabled { opacity: .35; cursor: not-allowed; }
+      .summary { background: var(--bg-soft); border-radius: var(--radius); padding: 1.6rem; position: sticky; top: 5.5rem; }
+      .summary h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; }
+      .summary dl { margin: 0; display: grid; gap: .55rem; }
+      .summary .row { display: flex; justify-content: space-between; gap: 1rem; font-size: .95rem; }
+      .summary dt { color: var(--ink-3); font-weight: 600; }
+      .summary dd { margin: 0; font-weight: 800; text-align: right; }
+      .summary .total { border-top: 1px dashed var(--line); padding-top: .8rem; margin-top: .4rem; }
+      .summary .total dd { color: var(--brand); font-size: 1.15rem; }
+      .demo-done { display: none; margin-top: 1rem; background: var(--brand-soft); border: 1px solid var(--brand); color: var(--brand-strong); border-radius: .9rem; padding: .9rem 1rem; font-weight: 700; font-size: .93rem; }
+      .demo-done.show { display: block; }
+      .demo-tag { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: .3rem .8rem; margin-bottom: 1rem; }
+
+      /* ---------- Depoimentos ---------- */
+      .testis { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+      @media (min-width: 900px) { .testis { grid-template-columns: repeat(3, 1fr); } }
+      .tcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.7rem; display: flex; flex-direction: column; gap: 1rem; }
+      .stars { color: var(--gold); display: flex; gap: .15rem; }
+      .tcard blockquote { margin: 0; font-size: 1rem; color: var(--ink); }
+      .tcard .who { display: flex; align-items: center; gap: .75rem; margin-top: auto; }
+      .tcard .who .avatar { width: 2.7rem; height: 2.7rem; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; flex: none; }
+      .tcard .who b { display: block; font-size: .95rem; }
+      .tcard .who small { color: var(--ink-3); font-weight: 600; }
+      .fiction-note {
+        display: flex; gap: .7rem; align-items: flex-start;
+        border: 1.5px dashed var(--accent); background: var(--accent-soft);
+        border-radius: var(--radius); padding: 1rem 1.2rem; margin-bottom: 2rem;
+        font-size: .95rem; font-weight: 600; color: var(--ink);
+      }
+      .fiction-note svg { flex: none; color: var(--accent); margin-top: .15rem; }
+
+      /* ---------- CTA final ---------- */
+      .cta-final { padding: 0 0 4.5rem; }
+      .cta-box {
+        background: var(--brand); color: #fff; border-radius: 1.8rem;
+        padding: 3rem 1.6rem; text-align: center; position: relative; overflow: hidden;
+      }
+      .cta-box::before, .cta-box::after {
+        content: ""; position: absolute; border-radius: 50%;
+        border: 2px solid rgba(255, 255, 255, .18);
+      }
+      .cta-box::before { width: 16rem; height: 16rem; top: -8rem; left: -5rem; }
+      .cta-box::after { width: 20rem; height: 20rem; bottom: -12rem; right: -6rem; }
+      .cta-box h2 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); font-weight: 800; position: relative; z-index: 1; }
+      .cta-box p { color: rgba(255, 255, 255, .85); max-width: 32rem; margin: .9rem auto 1.8rem; position: relative; z-index: 1; font-size: 1.05rem; }
+      .cta-box .btn { position: relative; z-index: 1; background: #fff; color: var(--brand-strong); }
+      .cta-box .btn:hover { background: var(--accent-soft); }
+      .cta-box .mini { display: block; margin-top: 1rem; font-size: .88rem; color: rgba(255, 255, 255, .75); font-weight: 600; position: relative; z-index: 1; }
+
+      footer { border-top: 1px solid var(--line); padding: 2.2rem 0 2.6rem; }
+      .foot { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
+      footer p { color: var(--ink-3); font-size: .88rem; font-weight: 600; max-width: 34rem; }
+      .foot-links { display: flex; gap: 1.4rem; font-weight: 700; font-size: .9rem; }
+      .foot-links a { text-decoration: none; color: var(--ink-2); padding: .4rem 0; }
+      .foot-links a:hover { color: var(--brand); }
+
+      .reveal { animation: rise .55s ease both; }
+      @keyframes rise { from { transform: translateY(10px); } to { transform: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a class="brand" href="#topo" aria-label="AgendaFácil — início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4M9 15.2l2.1 2.1 4-4.2"/></svg>
+          </span>
+          Agenda<em>Fácil</em>
+        </a>
+        <nav class="nav-links" aria-label="Seções da página">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#demonstracao">Demonstração</a>
+          <a href="#depoimentos">Depoimentos</a>
+        </nav>
+        <div class="nav-actions">
+          <span class="demo-badge" role="note" title="Site demonstrativo — criado para fins de portfólio"><span class="dot" aria-hidden="true"></span>Demonstração</span>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Mudar para o tema claro" title="Mudar para o tema claro" aria-pressed="false">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/></svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+          <a class="btn btn-primary btn-sm" href="#demonstracao">Testar grátis</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="topo">
+      <!-- HERO -->
+      <div class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <span class="pill"><span class="dot"></span> Agendamento online para beleza e barbearia</span>
+            <h1>Sua agenda cheia, <span class="hl">sem você precisar parar<svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8 Q 50 -2 98 6" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg></span> para atender o telefone</h1>
+            <p class="lead">O AgendaFácil coloca seu salão ou barbearia online 24 horas: o cliente escolhe o serviço, o profissional e o horário pelo celular — e você só acompanha a agenda andar sozinha.</p>
+            <div class="hero-ctas">
+              <a class="btn btn-primary" href="#demonstracao">Começar teste grátis</a>
+              <a class="btn btn-ghost" href="#como-funciona">Ver como funciona</a>
+            </div>
+            <p class="hero-note">14 dias grátis · Sem cartão de crédito · Cancele quando quiser</p>
+            <div class="hero-stats">
+              <div class="stat"><b>24h</b><span>agenda aberta, todos os dias</span></div>
+              <div class="stat"><b>−38%</b><span>faltas com lembretes automáticos*</span></div>
+              <div class="stat"><b>5 min</b><span>para colocar seu negócio no ar</span></div>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="float-card fc-1">
+              <span class="ic" style="background: var(--brand-soft); color: var(--brand);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <span>Horário confirmado<small>Corte + barba · hoje, 14h30</small></span>
+            </div>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-notch"></div>
+                <div class="app-head">
+                  <div class="ola">Terça-feira · Agenda de hoje</div>
+                  <div class="salao">Studio Bella — Agenda do dia</div>
+                </div>
+                <div class="app-day">
+                  <span>SEG</span><span class="on">TER</span><span>QUA</span><span>QUI</span><span>SEX</span>
+                </div>
+                <div class="appt">
+                  <span class="avatar" style="background:#0b6e5d;">MC</span>
+                  <span class="info"><b>Mariana Costa</b><small>Coloração + escova</small></span>
+                  <span><span class="hora">09:00</span><br /><span class="tag">Confirmado</span></span>
+                </div>
+                <div class="appt">
+                  <span class="avatar" style="background:#ff6a3d;">RA</span>
+                  <span class="info"><b>Rafael Almeida</b><small>Corte degradê</small></span>
+                  <span><span class="hora">10:30</span><br /><span class="tag">Confirmado</span></span>
+                </div>
+                <div class="appt">
+                  <span class="avatar" style="background:#b07d1e;">JS</span>
+                  <span class="info"><b>Juliana Santos</b><small>Manicure em gel</small></span>
+                  <span><span class="hora">13:00</span><br /><span class="tag">Confirmado</span></span>
+                </div>
+                <div class="appt">
+                  <span class="avatar" style="background:#3d6db5;">DP</span>
+                  <span class="info"><b>Diego Pereira</b><small>Barba desenhada</small></span>
+                  <span><span class="hora">14:30</span><br /><span class="tag">Confirmado</span></span>
+                </div>
+                <div class="app-cta">+ Novo agendamento</div>
+              </div>
+            </div>
+            <div class="float-card fc-2">
+              <span class="ic" style="background: var(--accent-soft); color: var(--accent);">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+              </span>
+              <span>Lembrete enviado<small>WhatsApp · 1h antes do horário</small></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SEGMENTOS -->
+      <div class="segments">
+        <div class="wrap">
+          <p>Feito para quem vive de agenda:</p>
+          <span class="chip">Salões de beleza</span>
+          <span class="chip">Barbearias</span>
+          <span class="chip">Esmalterias</span>
+          <span class="chip">Estúdios de estética</span>
+          <span class="chip">Profissionais autônomos</span>
+        </div>
+      </div>
+
+      <!-- BENEFÍCIOS -->
+      <section id="beneficios">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Benefícios</span>
+            <h2>Menos tempo no telefone, mais tempo atendendo</h2>
+            <p>Tudo o que toma o seu dia — marcar, confirmar, remarcar, lembrar — passa a acontecer sozinho.</p>
+          </div>
+          <div class="benefits">
+            <article class="bcard reveal">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+              <h3>Agenda aberta 24 horas</h3>
+              <p>Seu cliente marca às 23h de um domingo, sem depender de você responder mensagem. A página de agendamento fica no ar o tempo todo, com os horários livres em tempo real.</p>
+            </article>
+            <article class="bcard reveal">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+              <h3>Lembretes automáticos</h3>
+              <p>Confirmação na hora e lembrete pelo WhatsApp antes do horário. Cliente lembrado é cliente que aparece — e quem não pode ir remarca a tempo de você preencher a vaga.</p>
+            </article>
+            <article class="bcard reveal">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5.2L12 2 4 5.2V12c0 6.4 8 10 8 10z"/><path d="M9 11.5l2.2 2.2 4-4.2"/></svg></span>
+              <h3>Menos faltas, menos prejuízo</h3>
+              <p>Horário vazio é dinheiro perdido. Com confirmação antecipada e lista de espera, os encaixes acontecem automaticamente quando alguém desiste.</p>
+            </article>
+            <article class="bcard reveal">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19"/></svg></span>
+              <h3>Sinal e pagamento online</h3>
+              <p>Peça um sinal na reserva por Pix ou cartão e reduza o calote. O valor cai direto na sua conta e o cliente recebe o comprovante na hora.</p>
+            </article>
+            <article class="bcard reveal">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></span>
+              <h3>Sua página, sua marca</h3>
+              <p>Um link próprio — agendafacil.com/seusalao — para colocar na bio do Instagram, no Google e no cartão de visitas, com suas cores, serviços e preços.</p>
+            </article>
+            <article class="bcard reveal">
+              <span class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+              <h3>Relatórios sem planilha</h3>
+              <p>Veja faturamento, serviços mais pedidos e os horários de pico da semana em gráficos simples. Decida promoções e folgas com números, não com achismo.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section class="how" id="como-funciona">
+        <div class="wrap">
+          <div class="sec-head center reveal">
+            <span class="kicker">Como funciona</span>
+            <h2>Do cadastro ao primeiro cliente em três passos</h2>
+            <p>Sem instalar nada e sem precisar entender de tecnologia. Se você usa WhatsApp, já sabe usar o AgendaFácil.</p>
+          </div>
+          <div class="steps">
+            <article class="step reveal">
+              <span class="num">1</span>
+              <h3>Cadastre seu negócio</h3>
+              <p>Informe os serviços, preços, duração e os horários de cada profissional. Leva cerca de cinco minutos e você pode ajustar tudo quando quiser.</p>
+            </article>
+            <article class="step reveal">
+              <span class="num">2</span>
+              <h3>Compartilhe seu link</h3>
+              <p>Coloque o link da sua página na bio do Instagram, no perfil do Google e nas conversas do WhatsApp. É por ele que os clientes vão agendar.</p>
+            </article>
+            <article class="step reveal">
+              <span class="num">3</span>
+              <h3>Receba e acompanhe</h3>
+              <p>Cada reserva entra na agenda na hora, com confirmação e lembrete automáticos para o cliente. Você acompanha o dia pelo celular ou computador.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEMONSTRAÇÃO -->
+      <section id="demonstracao">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Experimente</span>
+            <h2>Veja como o cliente agenda em menos de 1 minuto</h2>
+            <p>Esta é a mesma experiência que seus clientes teriam na sua página: escolher, tocar, confirmar. Monte um agendamento abaixo e veja o resumo.</p>
+          </div>
+          <div class="demo-grid">
+            <div class="demo-box reveal">
+              <span class="demo-tag">Demonstração interativa</span>
+              <h3><span class="n">1</span> Escolha o serviço</h3>
+              <div class="opt-row" id="opt-servico" role="group" aria-label="Serviço"></div>
+              <h3><span class="n">2</span> Escolha o profissional</h3>
+              <div class="opt-row" id="opt-prof" role="group" aria-label="Profissional"></div>
+              <h3><span class="n">3</span> Escolha o dia</h3>
+              <div class="opt-row" id="opt-dia" role="group" aria-label="Dia"></div>
+              <h3><span class="n">4</span> Escolha o horário</h3>
+              <div class="opt-row" id="opt-hora" role="group" aria-label="Horário"></div>
+            </div>
+            <aside class="summary reveal" aria-live="polite">
+              <h3>Resumo do agendamento</h3>
+              <dl>
+                <div class="row"><dt>Serviço</dt><dd id="sum-servico">—</dd></div>
+                <div class="row"><dt>Profissional</dt><dd id="sum-prof">—</dd></div>
+                <div class="row"><dt>Dia</dt><dd id="sum-dia">—</dd></div>
+                <div class="row"><dt>Horário</dt><dd id="sum-hora">—</dd></div>
+                <div class="row"><dt>Duração</dt><dd id="sum-duracao">—</dd></div>
+                <div class="row total"><dt>Total</dt><dd id="sum-total">R$ 0</dd></div>
+              </dl>
+              <button class="btn btn-primary" id="btn-confirmar" type="button" style="width:100%; margin-top:1.2rem;" disabled>Confirmar agendamento</button>
+              <div class="demo-done" id="demo-done" role="status"></div>
+              <p style="margin-top:1rem; font-size:.85rem; color: var(--ink-3); font-weight:600;">Ambiente de demonstração: nenhum dado é enviado e nenhuma reserva real é feita.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEPOIMENTOS -->
+      <section id="depoimentos" style="padding-top:1rem;">
+        <div class="wrap">
+          <div class="sec-head reveal">
+            <span class="kicker">Depoimentos</span>
+            <h2>Quem trabalha com agenda aprova a ideia</h2>
+          </div>
+          <div class="fiction-note reveal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+            <span><strong>Transparência:</strong> os depoimentos abaixo são <strong>exemplos fictícios</strong>, criados apenas para ilustrar esta página de demonstração. Eles não são relatos de clientes reais do AgendaFácil.</span>
+          </div>
+          <div class="testis">
+            <article class="tcard reveal">
+              <div class="stars" aria-label="5 de 5 estrelas">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+              </div>
+              <blockquote>“Antes eu perdia o sábado respondendo mensagem para marcar horário. Com a página de agendamento, o cliente marca sozinho e eu só abro a agenda para conferir o dia.”</blockquote>
+              <div class="who">
+                <span class="avatar" style="background:#0b6e5d;">CF</span>
+                <span><b>Camila Ferreira</b><small>Studio Camila Ferreira · exemplo fictício</small></span>
+              </div>
+            </article>
+            <article class="tcard reveal">
+              <div class="stars" aria-label="5 de 5 estrelas">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+              </div>
+              <blockquote>“O lembrete automático acabou com o buraco na agenda de sexta à tarde. Quem desmarca avisa antes, e a lista de espera preenche a vaga sem eu precisar ligar para ninguém.”</blockquote>
+              <div class="who">
+                <span class="avatar" style="background:#ff6a3d;">RM</span>
+                <span><b>Rodrigo Martins</b><small>Barbearia Corte &amp; Navalha · exemplo fictício</small></span>
+              </div>
+            </article>
+            <article class="tcard reveal">
+              <div class="stars" aria-label="5 de 5 estrelas">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+              </div>
+              <blockquote>“Trabalho sozinha e não tinha recepção. Hoje a cliente escolhe o horário da esmaltação pelo link da bio e eu recebo tudo organizado, com o sinal já pago no Pix.”</blockquote>
+              <div class="who">
+                <span class="avatar" style="background:#b07d1e;">BA</span>
+                <span><b>Beatriz Almeida</b><small>Esmalteria Bia Almeida · exemplo fictício</small></span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA FINAL -->
+      <div class="cta-final">
+        <div class="wrap">
+          <div class="cta-box reveal">
+            <h2>Pronto para encher a agenda sem encher o seu dia?</h2>
+            <p>Crie sua página de agendamento hoje e receba a primeira reserva ainda nesta semana. Leva cinco minutos e os 14 primeiros dias são grátis.</p>
+            <a class="btn" href="#demonstracao">Criar minha página grátis</a>
+            <span class="mini">Sem cartão de crédito · Sem fidelidade · Suporte em português</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="wrap foot">
+        <a class="brand" href="#topo" aria-label="AgendaFácil — início">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.8v3.4M16 2.8v3.4M9 15.2l2.1 2.1 4-4.2"/></svg>
+          </span>
+          Agenda<em>Fácil</em>
+        </a>
+        <p><strong>Site demonstrativo — criado para fins de portfólio.</strong> O AgendaFácil é um serviço fictício. *O percentual de redução de faltas é um valor ilustrativo.</p>
+        <nav class="foot-links" aria-label="Rodapé">
+          <a href="#beneficios">Benefícios</a>
+          <a href="#como-funciona">Como funciona</a>
+          <a href="#depoimentos">Depoimentos</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        "use strict";
+
+        /* ---------- Alternador de tema (escuro por padrão) ---------- */
+        function el(id) { return document.getElementById(id); }
+        var toggleTema = el("theme-toggle");
+        function aplicarTema(t) {
+          if (t !== "light" && t !== "dark") t = "dark";
+          document.documentElement.setAttribute("data-theme", t);
+          try { localStorage.setItem("agendafacil-theme", t); } catch (e) {}
+          if (toggleTema) {
+            var claro = t === "light";
+            toggleTema.setAttribute("aria-pressed", claro ? "true" : "false");
+            var rotulo = claro ? "Mudar para o tema escuro" : "Mudar para o tema claro";
+            toggleTema.setAttribute("aria-label", rotulo);
+            toggleTema.setAttribute("title", rotulo);
+          }
+        }
+        if (toggleTema) {
+          toggleTema.addEventListener("click", function () {
+            aplicarTema(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+          });
+        }
+        aplicarTema(document.documentElement.getAttribute("data-theme"));
+
+        /* ---------- Demonstração de agendamento ---------- */
+        var SERVICOS = [
+          { id: "corte", nome: "Corte de cabelo", preco: 60, duracao: 45 },
+          { id: "barba", nome: "Barba desenhada", preco: 45, duracao: 30 },
+          { id: "combo", nome: "Corte + barba", preco: 90, duracao: 75 },
+          { id: "coloracao", nome: "Coloração", preco: 180, duracao: 120 },
+          { id: "escova", nome: "Escova modelada", preco: 70, duracao: 60 },
+          { id: "manicure", nome: "Manicure em gel", preco: 85, duracao: 60 }
+        ];
+        var PROFS = [
+          { id: "marina", nome: "Marina" },
+          { id: "rafael", nome: "Rafael" },
+          { id: "julia", nome: "Júlia" },
+          { id: "diego", nome: "Diego" }
+        ];
+        var HORAS = ["09:00", "10:00", "11:00", "13:30", "14:30", "15:30", "16:30", "17:30", "18:30"];
+
+        var estado = { servico: null, prof: null, dia: null, hora: null };
+
+        var fmtDiaSemana = new Intl.DateTimeFormat("pt-BR", { weekday: "short" });
+        var fmtDiaMes = new Intl.DateTimeFormat("pt-BR", { day: "2-digit", month: "short" });
+        var fmtCompleto = new Intl.DateTimeFormat("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+
+        var DIAS = [];
+        (function () {
+          var hoje = new Date();
+          var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate());
+          while (DIAS.length < 6) {
+            d.setDate(d.getDate() + 1);
+            if (d.getDay() !== 0) { /* fecha aos domingos */
+              DIAS.push(new Date(d.getTime()));
+            }
+          }
+        })();
+
+        function montarOpcoes(containerId, itens, chave, rotulo) {
+          var box = el(containerId);
+          box.innerHTML = "";
+          itens.forEach(function (item) {
+            var b = document.createElement("button");
+            b.type = "button";
+            b.className = "opt";
+            b.innerHTML = rotulo(item);
+            b.setAttribute("aria-pressed", "false");
+            b.addEventListener("click", function () {
+              estado[chave] = item;
+              Array.prototype.forEach.call(box.children, function (c) {
+                c.classList.remove("sel");
+                c.setAttribute("aria-pressed", "false");
+              });
+              b.classList.add("sel");
+              b.setAttribute("aria-pressed", "true");
+              atualizar();
+            });
+            box.appendChild(b);
+          });
+        }
+
+        montarOpcoes("opt-servico", SERVICOS, "servico", function (s) {
+          return s.nome + "<small>R$ " + s.preco + " · " + s.duracao + " min</small>";
+        });
+        montarOpcoes("opt-prof", PROFS, "prof", function (p) { return p.nome; });
+        montarOpcoes("opt-dia", DIAS, "dia", function (d) {
+          var sem = fmtDiaSemana.format(d).replace(".", "");
+          return sem.charAt(0).toUpperCase() + sem.slice(1) + "<small>" + fmtDiaMes.format(d) + "</small>";
+        });
+        montarOpcoes("opt-hora", HORAS, "hora", function (h) { return h; });
+
+        function atualizar() {
+          var s = estado.servico, p = estado.prof, d = estado.dia, h = estado.hora;
+          el("sum-servico").textContent = s ? s.nome : "—";
+          el("sum-prof").textContent = p ? p.nome : "—";
+          el("sum-dia").textContent = d ? fmtCompleto.format(d) : "—";
+          el("sum-hora").textContent = h || "—";
+          el("sum-duracao").textContent = s ? s.duracao + " min" : "—";
+          el("sum-total").textContent = "R$ " + (s ? s.preco : 0);
+          el("btn-confirmar").disabled = !(s && p && d && h);
+          el("demo-done").classList.remove("show");
+        }
+
+        el("btn-confirmar").addEventListener("click", function () {
+          var s = estado.servico, p = estado.prof, d = estado.dia, h = estado.hora;
+          if (!(s && p && d && h)) return;
+          var diaTxt = fmtCompleto.format(d);
+          el("demo-done").textContent = "Demonstração concluída: " + s.nome + " com " + p.nome + ", " + diaTxt + " às " + h + ". Num salão real, o cliente receberia agora a confirmação e o lembrete automático.";
+          el("demo-done").classList.add("show");
+        });
+
+        atualizar();
+
+        /* ---------- Nada fica salvo: a demonstração recomeça do zero ----------
+           O estado do agendamento vive só na memória desta visita — nada é
+           gravado em localStorage, sessão ou qualquer outro lugar. E se o
+           navegador restaurar a página do cache ao voltar (botão voltar),
+           as escolhas são limpas para a demonstração começar zerada. */
+        window.addEventListener("pageshow", function (e) {
+          if (!e.persisted) return;
+          estado.servico = null;
+          estado.prof = null;
+          estado.dia = null;
+          estado.hora = null;
+          ["opt-servico", "opt-prof", "opt-dia", "opt-hora"].forEach(function (id) {
+            Array.prototype.forEach.call(el(id).children, function (c) {
+              c.classList.remove("sel");
+              c.setAttribute("aria-pressed", "false");
+            });
+          });
+          atualizar();
+        });
+
+        /* ---------- Revelar seções ao rolar ---------- */
+        var itens = document.querySelectorAll(".reveal");
+        function mostrarTudo() {
+          itens.forEach(function (n) { n.classList.add("in"); });
+        }
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+              if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+            });
+          }, { threshold: 0.05, rootMargin: "0px 0px 120px 0px" });
+          itens.forEach(function (n) { io.observe(n); });
+          /* Rede de segurança: nada fica invisível se o observador falhar. */
+          setTimeout(mostrarTudo, 2500);
+        } else {
+          mostrarTudo();
+        }
+      })();
+    </script>
+  </body>
+</html>
