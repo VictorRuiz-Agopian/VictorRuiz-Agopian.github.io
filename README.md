@@ -6,27 +6,50 @@ Portfólio de Victor Hugo Ruiz Agopian, desenvolvedor júnior em Florianópolis/
 💼 **LinkedIn:** https://www.linkedin.com/in/victor-ruiz-agopian-499857231/
 🐙 **GitHub:** https://github.com/VictorRuiz-Agopian
 
+## Estrutura do repositório
+
+```
+.
+├── index.html                  # Site do portfólio (arquivo único, autocontido)
+├── CNAME                       # Domínio próprio: portfoliovictorruiz.com.br
+├── agenda-futura-tech/         # Agenda interativa de evento fictício
+├── controle-financeiro/        # App full-stack de finanças pessoais
+│   ├── index.html              # Demo do app (arquivo único)
+│   └── server/                 # Backend em Python (FastAPI + SQLite)
+├── dashboard-de-dados/         # Dashboard com dados do IBGE (PNAD Contínua)
+├── landing-page-agendafacil/   # Landing page com demo de agendamento
+└── demo-organizador-de-arquivos/  # Demo + script Python de automação
+```
+
 ## Projetos
 
-1. **Controle Financeiro** — App de controle de finanças pessoais em React, com backend em Python (FastAPI + SQLite). O front-end também funciona em modo demonstração, com os dados em memória. `controle-financeiro/`
-2. **Agenda Futura Tech** — Agenda interativa de um evento fictício de tecnologia (3 dias, 3 palcos), em HTML, CSS e JavaScript. `agenda-futura-tech/`
-3. **Dashboard de Dados** — Dashboard da taxa de desocupação no Brasil por região, com dados reais do IBGE (PNAD Contínua, 2012–2025). `dashboard-de-dados/`
-4. **Landing Page AgendaFácil** — Landing page responsiva para um serviço fictício de agendamento online, com demonstração interativa de agendamento. `landing-page-agendafacil/`
-5. **Automação em Python — Organizador de Arquivos** — Script em Python puro que organiza arquivos por tipo e data, com demonstração interativa. `demo-organizador-de-arquivos/`
+1. **Controle Financeiro** — App full-stack de finanças pessoais: cadastro, edição e exclusão de transações, categorias, saldo, resumo mensal e gráfico. Front-end em JavaScript (`index.html` único) e back-end em Python (FastAPI + SQLite). O demo online é ligado à API hospedada no Render. [`controle-financeiro/`](controle-financeiro/)
+2. **Agenda Futura Tech** — Agenda interativa de um evento fictício de tecnologia (3 dias, 3 palcos, 48 itens), em HTML, CSS e JavaScript. [`agenda-futura-tech/`](agenda-futura-tech/)
+3. **Dashboard de Dados** — Dashboard da taxa de desocupação no Brasil por região, com dados reais do IBGE (PNAD Contínua, 2012–2025), tabela completa e exportação em CSV. [`dashboard-de-dados/`](dashboard-de-dados/)
+4. **Landing Page AgendaFácil** — Landing page responsiva para um serviço fictício de agendamento online, com demonstração interativa de agendamento. [`landing-page-agendafacil/`](landing-page-agendafacil/)
+5. **Automação em Python — Organizador de Arquivos** — Script em Python puro que organiza arquivos por tipo e data, com demonstração interativa. O script está solto na pasta, pronto para usar. [`demo-organizador-de-arquivos/`](demo-organizador-de-arquivos/)
+
+Cada projeto tem seu próprio `README.md` explicando o que é, a stack e como rodar.
 
 ## Como rodar localmente
 
 ```bash
-# Servir o site
-python -m http.server --directory .
+# Clonar e servir o site
+git clone https://github.com/VictorRuiz-Agopian/VictorRuiz-Agopian.github.io.git
+cd VictorRuiz-Agopian.github.io
+python -m http.server
 # Abrir http://localhost:8000
 ```
 
-O backend do Controle Financeiro roda separado — veja `controle-financeiro/server/README.md`.
+Cada projeto também abre sozinho: basta abrir o `index.html` da pasta no navegador (ou servir aquela pasta com `python -m http.server`). O backend do Controle Financeiro roda separado — veja [`controle-financeiro/server/README.md`](controle-financeiro/server/README.md): com ele no ar, basta apontar o `API_BASE` no topo do `controle-financeiro/index.html` para `http://127.0.0.1:8000`.
+
+## Currículo
+
+O botão "Baixar currículo" do portfólio baixa o arquivo `curriculo-victorruizagopian.pdf`, embutido no `index.html` do site.
 
 ## Tecnologias
 
-HTML, CSS, JavaScript, React, Python, FastAPI, SQLite, SQL.
+HTML, CSS, JavaScript, Python, FastAPI, SQLite, SQL.
 
 ## Contato
 
