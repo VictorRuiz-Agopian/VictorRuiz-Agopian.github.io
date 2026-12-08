@@ -23,7 +23,7 @@ Portfólio de Victor Hugo Ruiz Agopian, desenvolvedor júnior em Florianópolis/
 
 ## Projetos
 
-1. **Controle Financeiro** — App full-stack de finanças pessoais: cadastro, edição e exclusão de transações, categorias, saldo, resumo mensal e gráfico. Front-end em JavaScript (`index.html` único) e back-end em Python (FastAPI + SQLite). O demo online é ligado à API hospedada no Render. [`controle-financeiro/`](controle-financeiro/)
+1. **Controle Financeiro** — App full-stack de finanças pessoais: cadastro, edição e exclusão de transações, categorias, saldo, resumo mensal e gráfico. Front-end em JavaScript (`index.html` único) e back-end em Python (FastAPI + SQLite). O demo online guarda os dados só no navegador de cada visitante (localStorage) e não depende de servidor. [`controle-financeiro/`](controle-financeiro/)
 2. **Agenda Futura Tech** — Agenda interativa de um evento fictício de tecnologia (3 dias, 3 palcos, 48 itens), em HTML, CSS e JavaScript. [`agenda-futura-tech/`](agenda-futura-tech/)
 3. **Dashboard de Dados** — Dashboard da taxa de desocupação no Brasil por região, com dados reais do IBGE (PNAD Contínua, 2012–2025), tabela completa e exportação em CSV. [`dashboard-de-dados/`](dashboard-de-dados/)
 4. **Landing Page AgendaFácil** — Landing page responsiva para um serviço fictício de agendamento online, com demonstração interativa de agendamento. [`landing-page-agendafacil/`](landing-page-agendafacil/)
@@ -41,7 +41,7 @@ python -m http.server
 # Abrir http://localhost:8000
 ```
 
-Cada projeto também abre sozinho: basta abrir o `index.html` da pasta no navegador (ou servir aquela pasta com `python -m http.server`). O backend do Controle Financeiro roda separado — veja [`controle-financeiro/server/README.md`](controle-financeiro/server/README.md): com ele no ar, basta apontar o `API_BASE` no topo do `controle-financeiro/index.html` para `http://127.0.0.1:8000`.
+Cada projeto também abre sozinho: basta abrir o `index.html` da pasta no navegador (ou servir aquela pasta com `python -m http.server`). O backend do Controle Financeiro roda separado — veja [`controle-financeiro/server/README.md`](controle-financeiro/server/README.md). O demo online não usa o backend: os dados ficam salvos só no navegador de cada visitante.
 
 ## Currículo
 
