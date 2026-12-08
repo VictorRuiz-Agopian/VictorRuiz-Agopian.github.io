@@ -5,10 +5,10 @@ Backend do aplicativo **Controle Financeiro**: API REST em Python com
 sem ORM, sem dependência extra de banco).
 
 Com este backend o projeto passa a ser full-stack de verdade:
-React no front-end, FastAPI + SQLite no back-end. O repositório mostra
-o código do servidor aqui em `server/`, e o front-end React continua
-em `client/` (o build estático servido no GitHub Pages fica na raiz do
-projeto).
+JavaScript + CSS no front-end (um único arquivo `index.html` estático),
+FastAPI + SQLite no back-end. O repositório mostra o código do servidor
+aqui em `server/`; o front-end fica na raiz do projeto
+(`controle-financeiro/index.html`).
 
 ## Endpoints
 
@@ -76,15 +76,26 @@ como no front-end). Saldo inicial: **R$ 2.299,10**. Depois disso, tudo
 que for criado, editado ou excluído persiste no banco; os exemplos só
 são inseridos uma vez.
 
-## Front-end e o demo estático
+## Front-end e o demo online
 
-O front-end React usa a variável de ambiente `VITE_API_URL` para
-apontar para a API (ex.: `VITE_API_URL=http://127.0.0.1:8000` ao rodar
-localmente, ou a URL do servidor hospedado). Quando `VITE_API_URL`
-não está definida, o aplicativo funciona como hoje: dados em memória,
-sempre reiniciando com as 7 transações de exemplo.
+O front-end publicado é o arquivo `index.html` estático único na raiz
+do projeto (`controle-financeiro/`), em JavaScript + CSS. Ele aponta
+para a API por meio de uma única linha no topo do arquivo:
 
-O demo público no GitHub Pages é estático (sem servidor) e continua
-funcionando sem o backend — as transações vivem só na memória da
-visita. Para o back-end entrar no ar, basta hospedá-lo (ex.: Render,
-Railway ou Fly.io) e apontar o `VITE_API_URL` do front-end para ele.
+```js
+var API_BASE = "https://controle-financeiro-1132.onrender.com";
+```
+
+Por padrão ele usa o backend hospedado no Render (plano gratuito).
+Para apontar para um backend local, basta trocar essa linha para:
+
+```js
+var API_BASE = "http://127.0.0.1:8000";
+```
+
+O demo público no GitHub Pages já está ligado a este backend hospedado
+no Render (plano gratuito): ele lê e grava as transações pela API,
+então os dados são **compartilhados entre os visitantes** — se alguém
+apagar um exemplo, ele some para todos até o serviço reiniciar e os
+7 exemplos voltarem. No plano gratuito o serviço hiberna após
+inatividade e a primeira requisição pode levar ~50s ou mais.
